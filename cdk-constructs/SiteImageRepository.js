@@ -46,7 +46,15 @@ const keepWhileSitesUseLifecyclePolicy = {
 };
 class SiteImageRepository extends aws_cdk_lib_1.aws_ecr.Repository {
     constructor(scope, id, { tagResolver, ...props }) {
-        super(scope, id, props);
+        // A git- tag names the commit an image was built from, so it never moves.
+        // Branch tags and latest move as builds pass.
+        super(scope, id, {
+            ...props,
+            imageTagMutability: aws_cdk_lib_1.aws_ecr.TagMutability.MUTABLE_WITH_EXCLUSION,
+            imageTagMutabilityExclusionFilters: [
+                aws_cdk_lib_1.aws_ecr.ImageTagMutabilityExclusionFilter.wildcard('git-*'),
+            ],
+        });
         const cfnRepository = this.node.defaultChild;
         cfnRepository.lifecyclePolicy = {
             lifecyclePolicyText: JSON.stringify(keepWhileSitesUseLifecyclePolicy),
