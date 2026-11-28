@@ -49,6 +49,9 @@ jobs:
           yarn install --immutable --inline-builds
           yarn install --immutable --inline-builds --cwd deploy
 
+      - name: Run tests
+        run: yarn test
+
       - name: Run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
