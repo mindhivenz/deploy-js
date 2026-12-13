@@ -12,6 +12,9 @@
   "engines": {
     "node": ">=24"
   },
+  "scripts": {
+    "test": "TS_NODE_PROJECT=test/tsconfig.json node -r ts-node/register --test \"test/**/*.test.ts\""
+  },
   "dependencies": {
     "ansi-colors": "^4.1.1",
     "date-fns": "^2.12.0",
@@ -54,7 +57,7 @@
     "@types/vinyl-source-stream": "^0.0.30",
     "@types/webpack": "^5.28.0",
     "@types/yargs": "^17.0.10",
-    "aws-cdk-lib": "^2.27.0",
+    "aws-cdk-lib": "^2.221.0",
     "aws-sdk": "^2.7.21",
     "constructs": "^10.1.32",
     "gulp": "^4.0.0",
@@ -66,7 +69,7 @@
     "typescript": "^5.8.0"
   },
   "peerDependencies": {
-    "aws-cdk-lib": "^2.27.0",
+    "aws-cdk-lib": "^2.221.0",
     "aws-sdk": "^2.7.21",
     "constructs": "^10.1.32",
     "gulp": "^4.0.0"
