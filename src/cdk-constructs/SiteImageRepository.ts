@@ -47,7 +47,10 @@ const keepWhileSitesUseLifecyclePolicy = {
 interface SiteImageRepositoryProps
   extends Omit<
     aws_ecr.RepositoryProps,
-    'lifecycleRules' | 'lifecycleRegistryId'
+    | 'lifecycleRules'
+    | 'lifecycleRegistryId'
+    | 'imageTagMutability'
+    | 'imageTagMutabilityExclusionFilters'
   > {
   tagResolver: aws_iam.IGrantable
 }
@@ -58,7 +61,15 @@ export class SiteImageRepository extends aws_ecr.Repository {
     id: string,
     { tagResolver, ...props }: SiteImageRepositoryProps,
   ) {
-    super(scope, id, props)
+    // A git- tag names the commit an image was built from, so it never moves.
+    // Branch tags and latest move as builds pass.
+    super(scope, id, {
+      ...props,
+      imageTagMutability: aws_ecr.TagMutability.MUTABLE_WITH_EXCLUSION,
+      imageTagMutabilityExclusionFilters: [
+        aws_ecr.ImageTagMutabilityExclusionFilter.wildcard('git-*'),
+      ],
+    })
     const cfnRepository = this.node.defaultChild as aws_ecr.CfnRepository
     cfnRepository.lifecyclePolicy = {
       lifecyclePolicyText: JSON.stringify(keepWhileSitesUseLifecyclePolicy),

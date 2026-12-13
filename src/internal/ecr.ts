@@ -6,8 +6,8 @@ export interface IRepoHostOptions {
   stage: string
 }
 
-export const repoHost = async (options: IRepoHostOptions) => {
-  const overrideAccountId = process.env.ECR_ACCOUNT_ID
-  const accountId = overrideAccountId || (await awsAccountId(options))
-  return `${accountId}.dkr.ecr.${options.region}.amazonaws.com`
-}
+export const registryId = async (options: IRepoHostOptions) =>
+  process.env.ECR_ACCOUNT_ID || (await awsAccountId(options))
+
+export const repoHost = async (options: IRepoHostOptions) =>
+  `${await registryId(options)}.dkr.ecr.${options.region}.amazonaws.com`
