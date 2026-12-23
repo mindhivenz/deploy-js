@@ -5,6 +5,9 @@ import execFile from './execFile'
 // on each machine
 const hashLength = 7
 
+export const gitHashTag = (commit: string) =>
+  `git-${commit.slice(0, hashLength)}`
+
 interface IOptions {
   gitUpToDate?: boolean
 }
@@ -18,9 +21,9 @@ export default async (
       pluginName: '@mindhivenz/deploy/gitHash',
     })
   }
-  const { stdOut: hash } = await execFile('git', ['rev-parse', 'HEAD'], {
+  const { stdOut: commit } = await execFile('git', ['rev-parse', 'HEAD'], {
     cwd: repoPath,
     captureOutput: true,
   })
-  return `git-${hash.slice(0, hashLength)}`
+  return gitHashTag(commit)
 }
