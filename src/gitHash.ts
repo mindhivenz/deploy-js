@@ -1,6 +1,10 @@
 import ensureGitUpToDate from './ensureGitUpToDate'
 import execFile from './execFile'
 
+// git's own abbreviation lengthens with the clone's history, so would name the same commit differently in CI and
+// on each machine
+const hashLength = 7
+
 interface IOptions {
   gitUpToDate?: boolean
 }
@@ -14,15 +18,9 @@ export default async (
       pluginName: '@mindhivenz/deploy/gitHash',
     })
   }
-  const { stdOut: hashOut } = await execFile(
-    'git',
-    ['rev-parse', '--short', 'HEAD'],
-    {
-      cwd: repoPath,
-      captureOutput: true,
-    },
-  )
-  const parts = ['git', hashOut.trim()]
-
-  return parts.join('-')
+  const { stdOut: hash } = await execFile('git', ['rev-parse', 'HEAD'], {
+    cwd: repoPath,
+    captureOutput: true,
+  })
+  return `git-${hash.slice(0, hashLength)}`
 }
