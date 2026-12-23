@@ -4,7 +4,14 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
-import gitHash from '../src/gitHash'
+import gitHash, { gitHashTag } from '../src/gitHash'
+
+test("A commit's tag is git- and its first 7 characters", () => {
+  strictEqual(
+    gitHashTag('0123456789abcdef0123456789abcdef01234567'),
+    'git-0123456',
+  )
+})
 
 test("The hash is 7 characters whatever the clone's own abbreviation", async (t) => {
   const repo = mkdtempSync(path.join(tmpdir(), 'git-hash-'))
@@ -26,8 +33,5 @@ test("The hash is 7 characters whatever the clone's own abbreviation", async (t)
     '--message=test',
   )
 
-  strictEqual(
-    await gitHash(repo),
-    `git-${git('rev-parse', 'HEAD').slice(0, 7)}`,
-  )
+  strictEqual(await gitHash(repo), gitHashTag(git('rev-parse', 'HEAD')))
 })
