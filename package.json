@@ -1,6 +1,6 @@
 {
   "name": "@mindhivenz/deploy",
-  "version": "11.0.1",
+  "version": "11.1.0",
   "license": "MIT",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
