@@ -1,3 +1,4 @@
+export declare const gitHashTag: (commit: string) => string;
 interface IOptions {
     gitUpToDate?: boolean;
 }
